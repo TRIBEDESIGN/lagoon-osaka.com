@@ -1,7 +1,5 @@
 .*
 !/.gitignore
-/assets/css/style.css
-/assets/css/style.css.map
 
 recruit/php_mailer/vendor/
 recruit/php_mailer/.env
