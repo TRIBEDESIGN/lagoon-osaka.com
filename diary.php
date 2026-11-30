@@ -1,44 +1,28 @@
 <?php
-
 session_start();
 
 $path = './';
 $title = '写メ日記';
 $templete = 'diary';
-include $path . 'components/header.php';
+$pageEn = 'Photo Diary';
+require $path . 'components/site/functions.php';
+include $path . 'components/site/header.php';
+
+// 並び順・投稿日時はTOPと共通（セッションで3時間ごとにシャッフル）。従来どおり1ページ9件
+$allDiaries = lg_diaries($diarys);
+$pg = lg_paginate(count($allDiaries), 9);
+$pageDiaries = array_slice($allDiaries, $pg['offset'], 9);
 ?>
+<main class="sub">
+  <?php include $path . 'components/site/page-head.php'; ?>
 
-
-<main class="diarywrap">
-  <div class="container">
-    <div class="section-title">
-      <h2>写メ日記</h2>
-    </div>
-    <div class="diary__list">
-      <ul class="cast__box__list">
-        <?php
-        include $path . 'components/diary.php';
-        ?>
-      </ul>
-
-      <!-- ページネーションリンク -->
-      <div class="pagination">
-        <?php if ($currentPage > 1): ?>
-        <a href="?page=<?php echo $currentPage - 1; ?>">前のページ</a>
-        <?php endif; ?>
-
-        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-        <a href="?page=<?php echo $i; ?>" <?php echo ($i === $currentPage) ? 'class="active"' : ''; ?>>
-          <?php echo $i; ?>
-        </a>
-        <?php endfor; ?>
-
-        <?php if ($currentPage < $totalPages): ?>
-        <a href="?page=<?php echo $currentPage + 1; ?>">次のページ</a>
-        <?php endif; ?>
+  <section class="sec">
+    <div class="wrap">
+      <div class="diary__grid diary__grid--page">
+        <?php $diaryFull = true; foreach ($pageDiaries as $i => $d) include $path . 'components/site/card-diary.php'; ?>
       </div>
-
+      <?php $pgPrev = '前のページ'; $pgNext = '次のページ'; include $path . 'components/site/pagination.php'; ?>
     </div>
-  </div>
+  </section>
 </main>
-<?php include $path . 'components/footer.php';?>
+<?php include $path . 'components/site/footer.php'; ?>
