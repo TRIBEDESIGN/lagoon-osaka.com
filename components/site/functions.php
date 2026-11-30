@@ -69,7 +69,7 @@ function lg_img($path, $name)
     return $path . 'assets/img/' . rawurlencode($file);
 }
 
-// 本日の出勤：components/girls_card.php と同じく今日の曜日フラグで絞り込み
+// 本日の出勤：今日の曜日フラグ（$girls の曜日キー）で絞り込み
 function lg_today_girls($girls, $limit = 0)
 {
     $today = strtolower(date('D'));
@@ -124,7 +124,7 @@ function lg_build_news($news, $newfaces, $limit, $newfaceLimit)
     return array_slice($items, 0, $limit);
 }
 
-// 写メ日記：components/diary.php と同じセッションキーで順番・日時を共有（3時間ごとにシャッフル）
+// 写メ日記：セッションで順番・日時を保持（3時間ごとにシャッフル。旧ページと同じセッションキー）
 // $limit = 0 で全件
 function lg_diaries($diarys, $limit = 0)
 {
