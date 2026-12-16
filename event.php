@@ -2,31 +2,29 @@
 $path = './';
 $title = 'イベント';
 $templete = 'event';
-include $path . 'components/header.php';
+$pageEn = 'Event';
+require $path . 'components/site/functions.php';
+include $path . 'components/site/header.php';
 ?>
-<main class="event">
-  <div class="container">
-    <div class="section-title">
-      <h2>イベント情報</h2>
-    </div>
-    <div class="event-wrap">
-      <div class="event__pink">
-        <img class="fadeIn1" src="<?php echo $path; ?>assets/img/slide2.png" alt="大還元祭">
-        <div class="event__text-flex fadeIn1">
-          <h3>大還元祭開催中!</h3>
-          <span>全コース最大4000円OFF</span>
-          <p>只今人気嬢続々出勤中!</p>
-        </div>
-      </div>
-      <div class="event__green">
-        <img class="fadeIn1" src="<?php echo $path; ?>assets/img/slide1.png" alt="新人割">
-        <div class="event__text-flex fadeIn1">
-          <h3>新人割</h3>
-          <span>全コース2000円OFF</span>
-          <p>NEWマークがついている女の子限定</p>
-        </div>
+<main class="sub">
+  <?php include $path . 'components/site/page-head.php'; ?>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="evlist">
+        <?php foreach ($events as $i => $ev): ?>
+        <article class="evitem" data-reveal>
+          <div class="evitem__img"><img src="<?php echo lg_img($path, $ev['img']); ?>" alt="<?php echo lg_h($ev['alt']); ?>" width="1600" height="900"<?php if ($i > 0) echo ' loading="lazy"'; ?>></div>
+          <div class="evitem__body">
+            <p class="evitem__no">EVENT <?php echo sprintf('%02d', $i + 1); ?></p>
+            <h3 class="evitem__title"><?php echo lg_h($ev['title']); ?></h3>
+            <p class="evitem__lead"><?php echo lg_h($ev['lead']); ?></p>
+            <?php if (!empty($ev['sub'])): ?><p class="evitem__sub"><?php echo lg_h($ev['sub']); ?></p><?php endif; ?>
+            <?php if (!empty($ev['body'])): ?><p class="evitem__text"><?php echo lg_h($ev['body']); ?></p><?php endif; ?>          </div>
+        </article>
+        <?php endforeach; ?>
       </div>
     </div>
-  </div>
+  </section>
 </main>
-<?php include $path . 'components/footer.php';?>
+<?php include $path . 'components/site/footer.php'; ?>

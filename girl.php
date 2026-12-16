@@ -2,56 +2,25 @@
 $path = './';
 $title = '女の子一覧';
 $templete = 'girl';
-include $path . 'components/header.php';
+$pageEn = "Girl's";
+require $path . 'components/site/functions.php';
+include $path . 'components/site/header.php';
 
-// 女の子データを取得
-require_once dirname(__FILE__) . '/hooks/girl.php';
-
-// ページネーション設定
-$itemsPerPage = 16; // 1ページあたりの表示件数
-$currentPage = isset($_GET['page']) ? (int)$_GET['page'] : 1; // 現在のページ番号
-$totalItems = count($girls); // データの総数
-$totalPages = ceil($totalItems / $itemsPerPage); // 総ページ数
-
-// 現在のページに表示するデータを取得
-$startIndex = ($currentPage - 1) * $itemsPerPage;
-$displayGirls = array_slice($girls, $startIndex, $itemsPerPage);
+// ページネーション（従来どおり1ページ16人・?page=N）
+$pg = lg_paginate(count($girls), 16);
+$displayGirls = array_slice($girls, $pg['offset'], 16);
 ?>
+<main class="sub">
+  <?php include $path . 'components/site/page-head.php'; ?>
 
-<main class="girl">
-  <div class="container">
-    <div class="section-title">
-      <h2>女の子一覧</h2>
-    </div>
-    <div class="girl__list">
-      <ul class="cast__box__list grid">
-        <?php
-        // girls_card.php に現在のページ用データを渡す
-        $girlsForCurrentPage = $displayGirls; // 現在のページのデータを別変数に格納
-        include $path . 'components/girls_card.php';
-        ?>
+  <section class="sec">
+    <div class="wrap">
+      <p class="count"><b><?php echo count($girls); ?></b>名在籍<?php if ($pg['pages'] > 1): ?>　<span><?php echo $pg['current']; ?> / <?php echo $pg['pages']; ?> ページ</span><?php endif; ?></p>
+      <ul class="cards">
+        <?php $cardTime = false; foreach ($displayGirls as $i => $g) include $path . 'components/site/card-girl.php'; ?>
       </ul>
-
-      <!-- ページネーション -->
-      <div class="pagination">
-        <?php if ($totalPages > 1): ?>
-        <?php if ($currentPage > 1): ?>
-        <a href="?page=<?php echo $currentPage - 1; ?>">前の女の子へ</a>
-        <?php endif; ?>
-
-        <?php for ($i = 1; $i <= $totalPages; $i++): ?>
-        <a href="?page=<?php echo $i; ?>" class="<?php echo $i === $currentPage ? 'active' : ''; ?>">
-          <?php echo $i; ?>
-        </a>
-        <?php endfor; ?>
-
-        <?php if ($currentPage < $totalPages): ?>
-        <a href="?page=<?php echo $currentPage + 1; ?>">次の女の子へ</a>
-        <?php endif; ?>
-        <?php endif; ?>
-      </div>
+      <?php $pgPrev = '前の女の子へ'; $pgNext = '次の女の子へ'; include $path . 'components/site/pagination.php'; ?>
     </div>
-  </div>
+  </section>
 </main>
-
-<?php include $path . 'components/footer.php'; ?>
+<?php include $path . 'components/site/footer.php'; ?>

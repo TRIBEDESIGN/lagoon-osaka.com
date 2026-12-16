@@ -2,17 +2,22 @@
 $path = './';
 $title = '新人情報';
 $templete = 'newface';
-include $path . 'components/header.php';
-?><main class="newface">
+$pageEn = 'New Face';
+$pageLead = '業界未経験の素人の女の子が続々入店中。';
+require $path . 'components/site/functions.php';
+include $path . 'components/site/header.php';
 
-  <div class="container">
-    <div class="section-title">
-      <h2>新人情報</h2>
+$newfaces = lg_newfaces($girls);
+?>
+<main class="sub">
+  <?php include $path . 'components/site/page-head.php'; ?>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="nf__grid">
+        <?php foreach ($newfaces as $g) include $path . 'components/site/card-newface.php'; ?>
+      </div>
     </div>
-    <ul class="newface__list">
-      <?php include $path . 'components/newface.php';?>
-    </ul>
-  </div>
-
+  </section>
 </main>
-<?php include $path . 'components/footer.php';?>
+<?php include $path . 'components/site/footer.php'; ?>
